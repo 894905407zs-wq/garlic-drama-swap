@@ -1,0 +1,194 @@
+{
+  "name": "NutriSecret Aged Odorless Garlic",
+  "product_id": "nutrisecret-aged-odorless-garlic",
+  "default_language": "match original spoken language",
+  "packaging": "Compact stand-up resealable pouch with deep reddish-brown / burnt-terracotta curved side panels and an off-white center front panel (solid deep reddish-brown back with white Supplement Facts panel), containing 240 translucent ruby-red / deep red-amber oval softgels (60-day supply, 4 softgels daily).",
+  "use": "Pouch shown sealed or unzipped at the top, held in hand, pulled from a cooler or shipping box, standing on a diner counter or kitchen counter beside prescription bottles and a blood pressure cuff, or tilted to pour 4 translucent ruby-red oval softgels into the palm. Daily serving is 4 softgels ('Four every morning'); all palm-held softgel close-ups and pouring shots show 4 translucent ruby-red oval softgels.",
+  "ingredients": "See facts.ingredients_printed_front and facts.ingredients_all_legal. Four-ingredient active complex (2,150 mg per 4-softgel serving) plus Vitamin K2: Garlic (Allium sativum) Bulb Extract 1,200 mg (standardized to 10,000 ppm Allicin Potential, providing 12 mg allicin potential), Olive (Olea europaea) Leaf Extract 500 mg (min 20% Oleuropein), Black Seed (Nigella sativa) Seed Oil 250 mg (min 2% Thymoquinone), Coenzyme Q10 (as Ubiquinol) 200 mg, plus Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV). Per user ruling, 'S-allyl cysteine' and 'dark amber' spoken copy are preserved as-is.",
+  "marketing_anchors": "Preserve original storytelling, artery wall / cholesterol / circulation explanations, 'S-allyl cysteine', 'aged eighteen months in the dark', 'dark amber', 'Sixty days', prescription-med companion framing ('Next to the pills, not instead of them'), discounts ('up to 70% off'), money-back guarantee ('30-day money-back guarantee'), and CTA stickers ('ORDER NOW.', 'Link below.') during minimal conflict rewriting.",
+  "dimensions_for_internal_reasoning_only_cm": {
+    "pouch": [
+      13,
+      5,
+      17.5
+    ],
+    "softgel": [
+      1.6,
+      0.9,
+      0.9
+    ]
+  },
+  "positive_relative_scale_prompt": "A compact, neat stand-up resealable pouch: noticeably shorter in height than an adult's full face (roughly from hairline to mouth/upper lip, about an adult's outstretched palm length from wrist crease to middle fingertip) and slightly narrower than an adult's face width (roughly 3/4 to 4/5 of face width, slightly wider than one adult palm). One adult hand holds the side or lower half effortlessly without looking oversized.",
+  "reference_images": [
+    {
+      "file": "assets/product/pouch-views.jpg",
+      "sha256": "672babd5561ada4967ef80be0ddffd71158f86cfe92e1b1399d9f7aca5c64b80",
+      "role": "active_product_reference",
+      "view": "pouch_views",
+      "model_input_allowed": true,
+      "has_alpha_channel": false,
+      "pixel_size": [
+        1448,
+        1086
+      ],
+      "approval_status": "fixed_by_user",
+      "source_note": "No-hand front + back side-by-side layout on neutral grey background (大蒜无手参考图.png). Primary print/artwork reference for both front (left) and solid reddish-brown back (right)."
+    },
+    {
+      "file": "assets/product/pouch-scale.jpg",
+      "sha256": "731e174304c6ba4d3d025628e0b6c226b237de0166a096b8cf9e76fb8d050121",
+      "role": "active_product_reference",
+      "view": "pouch_scale",
+      "model_input_allowed": true,
+      "has_alpha_channel": false,
+      "pixel_size": [
+        1448,
+        1086
+      ],
+      "approval_status": "fixed_by_user",
+      "source_note": "Real-hand front + back scale reference on neutral grey background (NutriSecret大蒜补充剂正反面展板.png). Locks compact pouch-to-hand scale, matte soft pouch puffiness, and finger shadows."
+    },
+    {
+      "file": "assets/product/softgels-handheld.jpg",
+      "sha256": "c688e04e3ec853c7d2da1ed4d7f9d7143d8843326b6cd315c66d39a040f4ca1d",
+      "role": "active_product_reference",
+      "view": "softgels_handheld",
+      "model_input_allowed": true,
+      "has_alpha_channel": false,
+      "pixel_size": [
+        941,
+        1672
+      ],
+      "approval_status": "fixed_by_user",
+      "source_note": "Four glossy translucent ruby-red oval softgels resting in a real adult palm on grey background (掌心四颗红色软胶囊.png). Mandatory reference for all 4-softgel palm and pouring shots."
+    },
+    {
+      "file": "assets/product/landing-page-phone.jpg",
+      "sha256": "0e79464ff9a3dc3fdeaf8db69733552c144121dd3857fcb16d52e59bed169100",
+      "role": "active_product_reference",
+      "view": "phone_page",
+      "model_input_allowed": true,
+      "has_alpha_channel": false,
+      "pixel_size": [
+        853,
+        1844
+      ],
+      "approval_status": "fixed_by_user",
+      "source_note": "NutriSecret Shop mobile shopping page (大蒜落地页.png)."
+    },
+    {
+      "file": "assets/product/supplement-facts.jpg",
+      "sha256": "1dd35511d2b454e27cd24e16747cdf7725bcf7b56d74354dc4bf0513ee950d0a",
+      "role": "active_product_reference",
+      "view": "supplement_facts",
+      "model_input_allowed": true,
+      "has_alpha_channel": false,
+      "pixel_size": [
+        1104,
+        1130
+      ],
+      "approval_status": "fixed_by_user",
+      "source_note": "High-resolution NutriSecret Aged Odorless Garlic Supplement Facts panel (大蒜成分表.png)."
+    }
+  ],
+  "active_model_reference_files": [
+    "assets/product/pouch-views.jpg",
+    "assets/product/pouch-scale.jpg",
+    "assets/product/softgels-handheld.jpg",
+    "assets/product/landing-page-phone.jpg",
+    "assets/product/supplement-facts.jpg"
+  ],
+  "reference_input_policy": {
+    "target_product_references_require_true_transparency": false,
+    "allowed_files_only": true,
+    "archival_files_allowed_as_model_input": false,
+    "additional_product_view_policy": "Use only registered references (pouch_views, pouch_scale, softgels_handheld, phone_page, supplement_facts). Never upload the horizontally mirrored selfie photo to generation models; its face-to-pouch scale measurements are encoded in prompt rules. Any pouch shot sends pouch_views + pouch_scale together; pouch + pouring/palm 4-softgel shots send pouch_views + pouch_scale + softgels_handheld; pure palm softgel close-ups without pouch send softgels_handheld to replace 2 competitor softgels with 4 translucent ruby-red softgels.",
+    "source_video_edit_allows_original_competitor": true
+  },
+  "reference_views": {
+    "pouch_views": "assets/product/pouch-views.jpg",
+    "pouch_scale": "assets/product/pouch-scale.jpg",
+    "softgels_handheld": "assets/product/softgels-handheld.jpg",
+    "phone_page": "assets/product/landing-page-phone.jpg",
+    "supplement_facts": "assets/product/supplement-facts.jpg"
+  },
+  "analysis_default_reference_views": [
+    "pouch_views",
+    "pouch_scale"
+  ],
+  "reference_selection_policy": {
+    "policy": "Stand-up pouch -> pouch_views + pouch_scale; pouring/holding 4 ruby-red softgels with pouch -> pouch_views + pouch_scale + softgels_handheld; pure palm softgel shots without pouch -> softgels_handheld (replace 2 softgels with 4 ruby-red softgels); phone shopping page -> phone_page.",
+    "analysis": [
+      "pouch_views",
+      "pouch_scale"
+    ],
+    "default": [
+      "pouch_views",
+      "pouch_scale"
+    ]
+  },
+  "facts": {
+    "flavor": "Odorless Softgels",
+    "units_per_box": 240,
+    "servings_per_container": 60,
+    "serving_size": "4 Softgels",
+    "serving_claim_printed": "AGED ODORLESS GARLIC; + CoQ10 UBIQUINOL; OLIVE LEAF; BLACK SEED OIL; GARLIC, BOTANICAL & NUTRIENT FORMULA; 2,150 mg PER SERVING; 240 SOFTGELS; 60-DAY SUPPLY; DIETARY SUPPLEMENT; HEART HEALTH*; CIRCULATORY SUPPORT*; ANTIOXIDANT SUPPORT*; IMMUNE SUPPORT*; NON-GMO INGREDIENTS; GLUTEN FREE; THIRD-PARTY TESTED; GMP CERTIFIED FACILITY",
+    "ingredients_printed_front": [
+      "Aged Odorless Garlic",
+      "Garlic",
+      "Garlic Bulb Extract",
+      "Allicin Potential",
+      "S-allyl cysteine",
+      "CoQ10 Ubiquinol",
+      "Ubiquinol",
+      "Olive Leaf",
+      "Olive Leaf Extract",
+      "Oleuropein",
+      "Black Seed Oil",
+      "Thymoquinone",
+      "Vitamin K2",
+      "Menaquinone-7",
+      "MK-7"
+    ],
+    "ingredients_all_legal": [
+      "Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV)",
+      "Garlic (Allium sativum) Bulb Extract 1,200 mg (Standardized to 10,000 ppm Allicin Potential, 12 mg allicin potential)",
+      "Olive (Olea europaea) Leaf Extract 500 mg (Standardized to min 20% Oleuropein, 100 mg oleuropein)",
+      "Black Seed (Nigella sativa) Seed Oil 250 mg (Standardized to min 2% Thymoquinone, 5 mg thymoquinone)",
+      "Coenzyme Q10 (as Ubiquinol) 200 mg",
+      "Gelatin",
+      "Glycerin",
+      "Purified Water",
+      "Medium-Chain Triglycerides",
+      "Sunflower Lecithin",
+      "Silicon Dioxide",
+      "Mixed Tocopherols"
+    ],
+    "dosage": "Adults take four (4) softgels daily, preferably with a meal.",
+    "promo_preserved": [
+      "Limited sale: up to 70% off.",
+      "30-day money-back guarantee.",
+      "ORDER NOW.",
+      "Link below."
+    ]
+  },
+  "competitors": {
+    "known": [
+      {
+        "brand": "Resilia",
+        "product": "Aged Odorless Garlic with CoQ10 Ubiquinol (60 Softgels)",
+        "look": "white stand-up resealable pouch with rust-orange bottom wave, garlic bulbs, dark amber softgels and RESILIA AGED ODORLESS GARLIC WITH CoQ10 UBIQUINOL printed on front, white back with Supplement Facts",
+        "hard_cases": [
+          "white back panel of Resilia pouch peeking blurred in foreground of over-the-shoulder reverse shots (must become NutriSecret solid reddish-brown back)",
+          "pouch corner/edge peeking into bottom-left or bottom-right of talking-head outro shots",
+          "pouring 2 dark amber softgels from open pouch into palm (must become 4 glossy ruby-red softgels)",
+          "pure palm close-ups showing 2 competitor dark amber softgels without pouch (must also be replaced with 4 glossy ruby-red softgels using softgels_handheld)",
+          "phone shopping screen displaying orange RESILIA product page (use S1 phone_page)",
+          "promo/CTA stickers (Limited sale: up to 70% off., 30-day money-back guarantee., ORDER NOW., Link below.) overlaid on outro product hero shot",
+          "prescription blood pressure pill bottles and dad's nitroglycerin amber bottle ('Next to the pills, not instead of them') — story props, NEVER replace!"
+        ]
+      }
+    ],
+    "screen_anchor_images": []
+  }
+}
