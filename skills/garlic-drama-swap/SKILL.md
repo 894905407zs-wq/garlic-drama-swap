@@ -1,6 +1,6 @@
 ---
 name: 电视剧-resilia大蒜换NutriSecret大蒜
-description: 电视剧-resilia大蒜换NutriSecret大蒜（原 garlic-drama-swap，Antigravity 原生看听版，默认零外部 Gemini 调用）：将竞品陈年无味大蒜软胶囊（如 Resilia Aged Odorless Garlic）竖屏戏剧短视频广告换成 NutriSecret® Aged Odorless Garlic（240 Softgels，60-Day Supply，每份 4 粒含 2,150 mg 复合物 + 180 mcg 维生素 K2 MK-7）成片。完整沿用 lymphloop-drama-swap 工作链路；全链路（首生与穿帮补做）统一走 100x 渠道 `100x-seedance-2.0`（`standard` / `720P` / `9:16`），不再使用 `minimax-h3`；因竞品与我方同为自立袋+软胶囊形态，首生与穿帮补做均默认采用原视频参考生（`--mode reference`，保留 `@视频1` 原片人物样貌、机位、光影、音色与撕封条/拉链开封、倒粒等细腻手部动作）；4 音节精准替换品牌名 `Resilia → NutriSecret`，单音节精准改服用量 `Two every morning → Four every morning`，并把倒粒与全部纯掌心软胶囊画面统一换为 4 粒半透明宝石红软胶囊（挂 `softgels_handheld`）；保留 `S-allyl cysteine`、`dark amber` 及促销/质保话术；严禁误换剧情中的医生处方药瓶与血压计；字幕清洗先定位整片精确字幕带（`subtitle_band.json`）并仅清洗字幕区域像素，严禁触动保温箱字样/血压计读数等非字幕场景文字；字幕补齐嫁接 `garlic-song-swap` 像素级原样补字幕引擎（`caption_render.py`，像素 IoU 拟合原片同字体/同字号/同位置/同描边与改词文本）；终审内置跨拼接点原声视听检查（`seam_audit.py` + `seam-review`），自动排查并本地回剪消除跨接缝叠词与丢气口；漂浮水印默认盖 `NUTRISECRET`。触发词：电视剧-resilia大蒜换NutriSecret大蒜、garlic-drama-swap、Resilia 大蒜戏剧换品、大蒜电视剧换品。
+description: 电视剧-resilia大蒜换NutriSecret大蒜（原 garlic-drama-swap，Antigravity 原生看听版，默认零外部 Gemini 调用）：将竞品陈年无味大蒜软胶囊（如 Resilia Aged Odorless Garlic）竖屏戏剧短视频广告换成 NutriSecret® Aged Odorless Garlic（240 Softgels，60-Day Supply，每份 4 粒含 2,150 mg 复合物 + 180 mcg 维生素 K2 MK-7）成片。完整沿用 lymphloop-drama-swap 工作链路；全链路（首生与穿帮补做）统一走 100x 渠道 `100x-seedance-2.0`（`standard` / `720P` / `9:16`），不再使用 `minimax-h3`；因竞品与我方同为自立袋+软胶囊形态，首生与穿帮补做均默认采用原视频参考生（`--mode reference`，保留 `@视频1` 原片人物样貌、机位、光影、音色与撕封条/拉链开封、倒粒等细腻手部动作）；4 音节精准替换品牌名 `Resilia → NutriSecret`，单音节精准改服用量 `Two every morning → Four every morning`，并把倒粒与全部纯掌心软胶囊画面统一换为 4 粒半透明宝石红软胶囊（挂 `softgels_handheld`）；保留 `S-allyl cysteine`、`dark amber` 及促销/质保话术；严禁误换剧情中的医生处方药瓶与血压计；字幕清洗先定位整片精确字幕带（`subtitle_band.json`）并仅清洗字幕区域像素，严禁触动保温箱字样/血压计读数等非字幕场景文字；字幕补齐嫁接 `garlic-song-swap` 像素级原样补字幕引擎（`caption_render.py`，像素 IoU 拟合原片同字体/同字号/同位置/同描边与改词文本）；终审内置跨拼接点原声视听检查（`seam_audit.py` + `seam-review`），自动排查并本地回剪消除跨接缝叠词与丢气口；漂浮水印默认盖 `NUTRISECRET`；每批任务终审后必须交付单页三栏 Range HTTP 批量审片看板（`compare_board.py --runs ... --serve`，无首页跳转，左侧批量视频导览 + 顶部实时词级改词对照条 + 右侧跟随播放自动跳转与逐段意见输入框 + 一键复制全部意见）。触发词：电视剧-resilia大蒜换NutriSecret大蒜、garlic-drama-swap、Resilia 大蒜戏剧换品、大蒜电视剧换品。
 ---
 
 # 电视剧-resilia大蒜换NutriSecret大蒜（Antigravity 原生看听 + 全链路 100x Seedance 2.0 原视频参考生版）
@@ -50,6 +50,13 @@ description: 电视剧-resilia大蒜换NutriSecret大蒜（原 garlic-drama-swap
 7. **跨拼接点原声视听检查铁律（`seam_audit.py` + 本地回剪消重词与保气口）**：
    - 未改词替换段（`rewrites` 为空）默认保持**与原段严格等长（`clip_out == source_duration`）并使用原片无损原声**，且任何局部拼贴音频窗口严禁超出该段 `[source_start_s, source_end_s]`，从根源杜绝跨接点丢气口、音色跳变与边界叠词（如 `day / day`、`anything / anything`、`60 / 60`）。
    - `swap.py final-screen` 自动跑 `seam_audit.py` 扫描全部接缝（串联+左右独立头尾 Whisper 叠词检测 + RMS 气口时长对比 + 跨句超时检测），对异常接点导出带红框标记的 4.4s 跨接缝 `.mp4`，Agent 必须用 `read_file` 原声直听直看并通过本地回剪/裁点彻底修净后方可交付（`swap.py seam-review --clean`）。
+8. **单页三栏批量审片看板交付铁律（每批必出，禁止首页跳转）**：
+   - 凡单条或批量任务跑完终审，**必须**通过 `scripts/compare_board.py --runs RUN1 RUN2 ... --serve --port <可用端口>`（单条用 `--run RUN --serve`）交付**统一单页三栏 Range HTTP 对比看板**，严禁退回“首页链接列表再点进子页”的旧版跳转格式。
+   - 看板强制具备四大固定区块与交互：
+     1. **左侧栏（批量视频导览）**：多条视频竖排罗列，显示编号/ID/时长/替换段数/改词数/代表片或复用标/已填意见角标，点击在当前页即时无刷新切换；
+     2. **顶部中栏（实时改词对照条）**：位于标题与统计卡之间，随播放与跳转自动同步当前替换段的词级改词对照（红删线标原词、绿底高亮标新词），无需滑动页面即可直看改词内容；无改词或原片时段直接展示本片全部改词段快捷直达按钮；
+     3. **中部主区（原片 vs 成片双播 + 时间轴）**：同步播放、音轨切换、倍速、段芯片（自动居中跟随）；
+     4. **右侧栏（替换段自动跟随 + 意见输入框）**：列出当前视频全部替换段卡片，默认开启「跟随播放自动跳转」，每段内置独立意见输入框与「▶ 播」按钮，实时持久化至 `localStorage` 与本地 `board_feedback.json`（`/api/feedback`），顶部提供「一键复制全部修改意见」按钮（按 `视频ID（G##：意见）` 格式汇总跨片意见）。
 
 ---
 
@@ -64,4 +71,5 @@ description: 电视剧-resilia大蒜换NutriSecret大蒜（原 garlic-drama-swap
 | 7–7b | `scenes.py RUN` → `plan` → `swap_design.py observe` → `decide` | 切 `<15s` 段并自动吸附边界防闪回；规则表自动映射自立袋双图、倒 4 粒三图与纯掌心 4 粒单图 |
 | 8–9 | `generate --refs-only` → 填五段式 + 镜内人脸/手掌 `大小参照：` → `generate --prepare-only --mute ...` → `x100_gen.py` | 仅对改品牌词句（`Resilia`）与改服用量句（`Two every morning`）消音并听审上传片；统一提交至 **`100x-seedance-2.0`（`standard` / `720P` / `9:16`）** |
 | 10–10c | `read_file` 原声视听直看直听 `.mp4` → `select --audit` → 穿帮走 `shot_regen.py` 原视频参考补做（`--mode reference` + `100x-seedance-2.0`） | 逐段亲自看听，重点核验 **人物样貌/机位/光影/音色与原片一致**、撕封条/开袋与倒粒动作还原、**4 粒宝石红软胶囊粒数准确**、偏小袋身比例、反打深红棕背面与保留处方药瓶 |
-| 11–12 | `finish.py --run RUN` → 审闪回、产品帧板与跨接缝音画 `.mp4` → `flashback-review --clean` & `product-review --clean` & `seam-review --clean` → `finish.py --from board` | 裁定格 → 像素级原样补字幕（`caption_render.py`，同步改 `NutriSecret` 与 `Four every morning`，验收 `preview_compare.jpg`）与片尾 4 块促销贴纸 → 回剪 → 听写门禁 + 跨接缝原声视听检查（`seam_audit.py`）→ Range HTTP 看板交付 |
+| 11–12 | `finish.py --run RUN` → 审闪回、产品帧板与跨接缝音画 `.mp4` → `flashback-review --clean` & `product-review --clean` & `seam-review --clean` → `finish.py --from board` | 裁定格 → 像素级原样补字幕（`caption_render.py`，同步改 `NutriSecret` 与 `Four every morning`，验收 `preview_compare.jpg`）与片尾 4 块促销贴纸 → 回剪 → 听写门禁 + 跨接缝原声视听检查（`seam_audit.py`）→ 生成单片 `board_data.json` 与 `对比看板` |
+| 13 | `compare_board.py --runs RUN1 RUN2 ... --serve --port <空闲端口>`（单条用 `--run RUN --serve`） | **每批必跑**：后台常驻启动单页三栏 Range HTTP 审片看板（左侧批量视频列表 + 顶部实时改词对照 + 右侧自动跟随替换段与意见输入框 + 一键复制全部意见），把访问地址连同全部成片路径一并交付 |
