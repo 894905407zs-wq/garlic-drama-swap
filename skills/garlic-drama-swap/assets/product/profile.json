@@ -4,7 +4,7 @@
   "default_language": "match original spoken language",
   "packaging": "Compact stand-up resealable pouch with deep reddish-brown / burnt-terracotta curved side panels and an off-white center front panel (solid deep reddish-brown back with white Supplement Facts panel), containing 180 translucent ruby-red / deep red-amber oval softgels (60-day supply, 3 softgels daily).",
   "use": "Pouch shown sealed or unzipped at the top, held in hand, pulled from a cooler or shipping box, standing on a diner counter or kitchen counter beside prescription bottles and a blood pressure cuff, or tilted to pour 3 translucent ruby-red oval softgels into the palm. Daily serving is 3 softgels ('Three every morning'); all palm-held softgel close-ups and pouring shots show 3 translucent ruby-red oval softgels.",
-  "ingredients": "See facts.ingredients_printed_front and facts.ingredients_all_legal. Four-ingredient active complex (2,150 mg per 3-softgel serving) plus Vitamin K2: Garlic (Allium sativum) Bulb Extract 1,200 mg (standardized to 10,000 ppm Allicin Potential, providing 12 mg allicin potential), Olive (Olea europaea) Leaf Extract 500 mg (min 20% Oleuropein), Black Seed (Nigella sativa) Seed Oil 250 mg (min 2% Thymoquinone), Coenzyme Q10 (as Ubiquinol) 200 mg, plus Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV). Per user ruling, 'S-allyl cysteine' and 'dark amber' spoken copy are preserved as-is.",
+  "ingredients": "See facts.ingredients_printed_front and facts.ingredients_all_legal. Four-ingredient active complex (2,050 mg per 3-softgel serving) plus Vitamin K2: Garlic (Allium sativum) Bulb Extract 1,200 mg, Olive (Olea europaea) Leaf Extract 500 mg, Black Cumin / Black Seed (Nigella sativa) Seed Oil 250 mg, Coenzyme Q10 (as Ubiquinol) 100 mg, plus Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV). Per user ruling, 'S-allyl cysteine' and 'dark amber' spoken copy are preserved as-is.",
   "marketing_anchors": "Preserve original storytelling, artery wall / cholesterol / circulation explanations, 'S-allyl cysteine', 'aged eighteen months in the dark', 'dark amber', 'Sixty days', prescription-med companion framing ('Next to the pills, not instead of them'), discounts ('up to 70% off'), money-back guarantee ('30-day money-back guarantee'), and CTA stickers ('ORDER NOW.', 'Link below.') during minimal conflict rewriting.",
   "dimensions_for_internal_reasoning_only_cm": {
     "pouch": [
@@ -22,70 +22,70 @@
   "reference_images": [
     {
       "file": "assets/product/pouch-views.jpg",
-      "sha256": "672babd5561ada4967ef80be0ddffd71158f86cfe92e1b1399d9f7aca5c64b80",
+      "sha256": "bae5c8222322fdab1ae3bef9f22e3f9f1278eeb72b44df44d3a35a1426e3ba7c",
       "role": "active_product_reference",
       "view": "pouch_views",
       "model_input_allowed": true,
       "has_alpha_channel": false,
       "pixel_size": [
-        1448,
-        1086
+        2336,
+        1752
       ],
       "approval_status": "fixed_by_user",
       "source_note": "No-hand front + back side-by-side layout on neutral grey background (大蒜无手参考图.png). Primary print/artwork reference for both front (left) and solid reddish-brown back (right)."
     },
     {
       "file": "assets/product/pouch-scale.jpg",
-      "sha256": "731e174304c6ba4d3d025628e0b6c226b237de0166a096b8cf9e76fb8d050121",
+      "sha256": "907fb6689cef242fe259734dfd230d9ec0b011e33d06eb7d983173247e7cd6e7",
       "role": "active_product_reference",
       "view": "pouch_scale",
       "model_input_allowed": true,
       "has_alpha_channel": false,
       "pixel_size": [
-        1448,
-        1086
+        1152,
+        864
       ],
       "approval_status": "fixed_by_user",
       "source_note": "Real-hand front + back scale reference on neutral grey background (NutriSecret大蒜补充剂正反面展板.png). Locks compact pouch-to-hand scale, matte soft pouch puffiness, and finger shadows."
     },
     {
       "file": "assets/product/softgels-handheld.jpg",
-      "sha256": "c688e04e3ec853c7d2da1ed4d7f9d7143d8843326b6cd315c66d39a040f4ca1d",
+      "sha256": "4733eb1ff4e3708883ce30bcc5a982485cef9ada4f2e6510c60dd40863b2441a",
       "role": "active_product_reference",
       "view": "softgels_handheld",
       "model_input_allowed": true,
       "has_alpha_channel": false,
       "pixel_size": [
-        941,
-        1672
+        1530,
+        2720
       ],
       "approval_status": "fixed_by_user",
-      "source_note": "Glossy translucent ruby-red oval softgels resting in a real adult palm on grey background (color, gloss, and capsule-size reference; generate exactly 3 softgels per serving for all palm and pouring shots)."
+      "source_note": "Three glossy translucent ruby-red oval softgels resting in a real adult palm on grey background (掌心三颗红色软胶囊). Mandatory reference for all 3-softgel palm and pouring shots."
     },
     {
       "file": "assets/product/landing-page-phone.jpg",
-      "sha256": "0e79464ff9a3dc3fdeaf8db69733552c144121dd3857fcb16d52e59bed169100",
+      "sha256": "47fd85c37b09d79ef95ba152d3008abeb5c605f9363afd3cbb24ee0fe8d6fb20",
       "role": "active_product_reference",
       "view": "phone_page",
       "model_input_allowed": true,
       "has_alpha_channel": false,
       "pixel_size": [
-        853,
-        1844
+        1530,
+        2720
       ],
       "approval_status": "fixed_by_user",
       "source_note": "NutriSecret Shop mobile shopping page (大蒜落地页.png)."
     },
     {
       "file": "assets/product/supplement-facts.jpg",
-      "sha256": "1dd35511d2b454e27cd24e16747cdf7725bcf7b56d74354dc4bf0513ee950d0a",
+      "sha256": "9eb6a960218842c2e71c50454094664bf4ac4d48776c2fb60918e5ee70f479c2",
       "role": "active_product_reference",
       "view": "supplement_facts",
       "model_input_allowed": true,
       "has_alpha_channel": false,
       "pixel_size": [
-        1104,
-        1130
+        1110,
+        902
       ],
       "approval_status": "fixed_by_user",
       "source_note": "High-resolution NutriSecret Aged Odorless Garlic Supplement Facts panel (大蒜成分表.png)."
@@ -132,7 +132,7 @@
     "units_per_box": 180,
     "servings_per_container": 60,
     "serving_size": "3 Softgels",
-    "serving_claim_printed": "AGED ODORLESS GARLIC; + CoQ10 UBIQUINOL; OLIVE LEAF; BLACK SEED OIL; GARLIC, BOTANICAL & NUTRIENT FORMULA; 2,150 mg PER SERVING; 180 SOFTGELS; 60-DAY SUPPLY; DIETARY SUPPLEMENT; HEART HEALTH*; CIRCULATORY SUPPORT*; ANTIOXIDANT SUPPORT*; IMMUNE SUPPORT*; NON-GMO INGREDIENTS; GLUTEN FREE; THIRD-PARTY TESTED; GMP CERTIFIED FACILITY",
+    "serving_claim_printed": "AGED ODORLESS GARLIC; + CoQ10 UBIQUINOL; OLIVE LEAF; BLACK SEED OIL; GARLIC, BOTANICAL & NUTRIENT FORMULA; 2,050 mg PER SERVING; 180 SOFTGELS; 60-DAY SUPPLY; DIETARY SUPPLEMENT; HEART HEALTH*; CIRCULATORY SUPPORT*; ANTIOXIDANT SUPPORT*; IMMUNE SUPPORT*; NON-GMO INGREDIENTS; GLUTEN FREE; THIRD-PARTY TESTED; GMP CERTIFIED FACILITY",
     "ingredients_printed_front": [
       "Aged Odorless Garlic",
       "Garlic",
@@ -152,10 +152,10 @@
     ],
     "ingredients_all_legal": [
       "Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV)",
-      "Garlic (Allium sativum) Bulb Extract 1,200 mg (Standardized to 10,000 ppm Allicin Potential, 12 mg allicin potential)",
-      "Olive (Olea europaea) Leaf Extract 500 mg (Standardized to min 20% Oleuropein, 100 mg oleuropein)",
-      "Black Seed (Nigella sativa) Seed Oil 250 mg (Standardized to min 2% Thymoquinone, 5 mg thymoquinone)",
-      "Coenzyme Q10 (as Ubiquinol) 200 mg",
+      "Garlic (Allium sativum) Bulb Extract 1,200 mg",
+      "Olive (Olea europaea) Leaf Extract 500 mg",
+      "Black Cumin (Nigella sativa) Seed Oil 250 mg",
+      "Coenzyme Q10 (as Ubiquinol) 100 mg",
       "Gelatin",
       "Glycerin",
       "Purified Water",

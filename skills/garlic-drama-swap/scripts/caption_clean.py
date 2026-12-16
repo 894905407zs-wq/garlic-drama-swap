@@ -285,7 +285,7 @@ def spoken_words(spoken):
 def caption_frames(video, work, spoken=None, band=None):
     """Leftover-caption check for a generated candidate: (frames with a caption, total frames, sample texts).
     With `spoken` (the segment's transcript), a text box counts only if it shares a word with what is said, so the
-    pouch print ("NutriSecret", "GARLIC", "2,150 mg") on a close-up is not mistaken for a caption."""
+    pouch print ("NutriSecret", "GARLIC", "2,050 mg") on a close-up is not mistaken for a caption."""
     work = Path(work); work.mkdir(parents=True, exist_ok=True)
     scan_path = work/(Path(video).stem + '.text.json')
     subprocess.run([*argv(scanner(work)), str(Path(video).resolve()), str(scan_path)], check=True, capture_output=True)

@@ -584,7 +584,7 @@ def _fold_words(text):
 _POUCH_LABEL_WORDS = ('garlic', 'garlc', 'aged', 'odorless', 'resilia', 'recilia', 'nutrisecret', 'ubiquinol', 'coq10',
                       'softgel', 'softgels', 'dietary', 'supplement', 'allicin', 'cysteine', 'olive', 'black', 'seed',
                       'heart', 'circulatory', 'cardiovascular', 'cholesterol', 'antioxidant', 'immune', 'swallow')
-_POUCH_PHRASE_RE = re.compile(r'(?i)^\s*(?:aged\s+odorless|with\s+coq10|standardized\s+for|olive\s+leaf|black\s+seed|heart\s*[&]\s*circ|healthy\s+cholesterol|60\s+softgel|180\s+softgel|240\s+softgel|2,?150\s*mg)')
+_POUCH_PHRASE_RE = re.compile(r'(?i)^\s*(?:aged\s+odorless|with\s+coq10|standardized\s+for|olive\s+leaf|black\s+seed|heart\s*[&]\s*circ|healthy\s+cholesterol|60\s+softgel|180\s+softgel|240\s+softgel|2,?050\s*mg|2,?150\s*mg)')
 
 
 def _pouch_label_only(text):

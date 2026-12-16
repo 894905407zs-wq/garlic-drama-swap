@@ -468,7 +468,7 @@ FORM_ZH = {'pouch': '1袋偏小巧的NutriSecret陈年无味大蒜红棕米白�
            'softgels': '3粒半透明宝石红椭圆形软胶囊',
            'phone_page': '手机屏幕上的NutriSecret大蒜商品页',
            'desktop_page': '电脑屏幕上的NutriSecret大蒜商品页'}
-IMG_ROLE = {'pouch_views': '用于单个NutriSecret陈年无味大蒜自立袋的无遮挡正反面外观（左图为正面：深红棕色双侧边与弧形米白中条、NutriSecret®、AGED ODORLESS GARLIC、红棕标+ CoQ10 UBIQUINOL、橄榄绿标OLIVE LEAF与深黑标BLACK SEED OIL、2,150 mg PER SERVING、白蒜红琥珀软胶囊黑种草籽油插图、4枚功效图标与180 SOFTGELS；右图为背面：整体深红棕色底、左侧白色Supplement Facts表、4枚圆形徽章与右侧Why NutriSecret Garlic Complex说明），不采用左右并排双图版式和灰色背景，画面里只有1袋。',
+IMG_ROLE = {'pouch_views': '用于单个NutriSecret陈年无味大蒜自立袋的无遮挡正反面外观（左图为正面：深红棕色双侧边与弧形米白中条、NutriSecret®、AGED ODORLESS GARLIC、红棕标+ CoQ10 UBIQUINOL、橄榄绿标OLIVE LEAF与深黑标BLACK SEED OIL、2,050 mg PER SERVING、白蒜红琥珀软胶囊黑种草籽油插图、4枚功效图标与180 SOFTGELS；右图为背面：整体深红棕色底、左侧白色Supplement Facts表、4枚圆形徽章与右侧Why NutriSecret Garlic Complex说明），不采用左右并排双图版式和灰色背景，画面里只有1袋。',
             'pouch_scale': '仅用于锁定单个偏小巧紧凑型NutriSecret大蒜自立袋相对成年人真手的实际比例大小（整体偏小，高约伸直手掌长、比成年人整张脸略短一截，宽约人脸宽的四分之三至五分之四）、哑光软袋微弧鼓胀质感与自然手指握持接触阴影，不采用左右双图版式、图中的手与灰色背景。',
             'softgels_handheld': '用于掌心3粒半透明宝石红椭圆形光滑软胶囊的外观颜色、光泽质感、数量（清晰可数的3粒）与相对成年人手掌的实际大小，不采用图中的手与灰色背景。',
             'phone_page': '用于手机屏幕里显示的NutriSecret Shop大蒜商品页：页面版式、主图里的红棕米白自立袋与大蒜软胶囊摆拍、标题与价格文字，整页替换原片手机屏幕上的竞品页面，不采用图中的状态栏时间。',

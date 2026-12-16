@@ -369,7 +369,7 @@ def _is_product_print_only(text: str, spoken_set: set[str]) -> bool:
     pouch_phrases = (
         'dietary supplement', 'aged odorless', 'with coq10', 'coq10 ubiquinol',
         'standardized for', 'heart & circ', 'healthy cholesterol', 'easy to swallow',
-        '60 softgels', '180 softgels', '240 softgels', '2,150 mg', 'hansen freight', 'freight lines',
+        '60 softgels', '180 softgels', '240 softgels', '2,050 mg', '2,150 mg', 'hansen freight', 'freight lines',
         'money-back guarantee', 'order now', 'up to 70%',
     )
     if any(p in low for p in pouch_phrases):

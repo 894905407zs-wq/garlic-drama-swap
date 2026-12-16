@@ -1,6 +1,6 @@
 # 电视剧-resilia大蒜换NutriSecret大蒜（Antigravity 插件）
 
-将竞品陈年无味大蒜软胶囊竖屏戏剧短视频广告（如 Resilia Aged Odorless Garlic）替换为 **NutriSecret® Aged Odorless Garlic（180 Softgels，60-Day Supply，每份 3 粒含 2,150 mg 四合一活性复合物 + 180 mcg 维生素 K2 MK-7）** 成片。看片、听音、时间轴识别与审片均由 Antigravity Agent 原生执行（零外部 Gemini 调用），视频生成统一走 100x `100x-seedance-2.0`（`standard` / `720P` / `9:16`）原视频参考生（`--mode reference`）。
+将竞品陈年无味大蒜软胶囊竖屏戏剧短视频广告（如 Resilia Aged Odorless Garlic）替换为 **NutriSecret® Aged Odorless Garlic（180 Softgels，60-Day Supply，每份 3 粒含 2,050 mg 四合一活性复合物 + 180 mcg 维生素 K2 MK-7）** 成片。看片、听音、时间轴识别与审片均由 Antigravity Agent 原生执行（零外部 Gemini 调用），视频生成统一走 100x `100x-seedance-2.0`（`standard` / `720P` / `9:16`）原视频参考生（`--mode reference`）。
 
 完整流程见 [SKILL.md](skills/garlic-drama-swap/SKILL.md)。
 

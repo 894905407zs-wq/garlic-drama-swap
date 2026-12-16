@@ -1,6 +1,6 @@
 # 电视剧-resilia大蒜换NutriSecret大蒜 对白、成分、3 粒服用量与画面替换规范
 
-本文件是 `电视剧-resilia大蒜换NutriSecret大蒜`（原 `garlic-drama-swap`）的核心改词与画面替换口径，适用于将竞品陈年无味大蒜软胶囊（如 **Resilia Aged Odorless Garlic**）竖屏戏剧广告替换为 **NutriSecret® Aged Odorless Garlic（180 Softgels，60-Day Supply，每份 3 粒含 2,150 mg 复合物 + 180 mcg 维生素 K2 MK-7）**。
+本文件是 `电视剧-resilia大蒜换NutriSecret大蒜`（原 `garlic-drama-swap`）的核心改词与画面替换口径，适用于将竞品陈年无味大蒜软胶囊（如 **Resilia Aged Odorless Garlic**）竖屏戏剧广告替换为 **NutriSecret® Aged Odorless Garlic（180 Softgels，60-Day Supply，每份 3 粒含 2,050 mg 复合物 + 180 mcg 维生素 K2 MK-7）**。
 
 ---
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | **品牌名** | 4 音节 1:1 对齐：`Resilia` (4) → `NutriSecret` (4) | `His is Resilia.` → `His is NutriSecret.` |
 | **每日服用量（强制改词）** | 1 音节 1:1 对齐：`Two` (1) → `Three` (1) | `Two every morning. With the pills.` → `Three every morning. With the pills.`<br>`Two every morning. Next to the pills, not instead of them.` → `Three every morning. Next to the pills, not instead of them.`<br>`Two every morning, with the pills.` → `Three every morning, with the pills.`<br>`Two softgels every morning.` → `Three softgels every morning.` |
-| **竞品冲突粒数/毫克数**（其他大蒜片若口播 `60 softgels` 等） | 改为 `180 softgels` / `2,150 milligrams`（未口播则不改） | `60 softgels` → `180 softgels` |
+| **竞品冲突粒数/毫克数**（其他大蒜片若口播 `60 softgels` 等） | 改为 `180 softgels` / `2,050 milligrams`（未口播则不改） | `60 softgels` → `180 softgels` |
 | **非我方剂型词**（若遇到滴剂/硬胶囊/粉剂竞品） | 替换为 `softgels` / `three softgels` | `two drops` → `three softgels` |
 | **注意切勿误改剧情数字 `two`** | 剧情里 `"two pill bottles"`、`"two more pills"`、`"my dad died at 58 on two pills"`、`"he went down with two"`、`"for two weeks"`、`"two slices"` 均指处方药或剧情，**严禁误改！** | 仅改明确指代大蒜软胶囊服用量的 `"Two every morning"` / `"two softgels"` |
 
