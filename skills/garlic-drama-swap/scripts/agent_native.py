@@ -247,7 +247,7 @@ def export_voice_samples(run, master, sentences, max_samples=3, clip_s=6.0):
     return picks
 
 
-def tile_sheets(sheet_paths, out_dir, prefix='grid', cols=2, per_grid=12, thumb_max_w=720):
+def tile_sheets(sheet_paths, out_dir, prefix='grid', cols=2, per_grid=12, thumb_max_w=560):
     """Pack many shot contact sheets into compact labeled grids for Antigravity read_file."""
     from PIL import Image, ImageDraw
     out_dir = Path(out_dir)
@@ -274,12 +274,12 @@ def tile_sheets(sheet_paths, out_dir, prefix='grid', cols=2, per_grid=12, thumb_
             draw.text((x0 + 6, y0 + 5), label, fill=(80, 240, 240))
             canvas.paste(im, (x0, y0 + 24))
         dst = out_dir / f'{prefix}_{gi // per_grid + 1:02d}.jpg'
-        canvas.save(dst, quality=86)
+        canvas.save(dst, quality=72, optimize=True)
         written.append(str(dst))
     return written
 
 
-def stack_flashback_sheets(sheet_paths, out_dir, prefix='flashback', per_grid=4):
+def stack_flashback_sheets(sheet_paths, out_dir, prefix='flashback', per_grid=4, max_w=1280):
     """Stack wide flashback seam/join sheets vertically into compact grids for read_file."""
     from PIL import Image, ImageDraw
     out_dir = Path(out_dir)
@@ -288,7 +288,13 @@ def stack_flashback_sheets(sheet_paths, out_dir, prefix='flashback', per_grid=4)
     written = []
     for gi in range(0, len(valid), per_grid):
         chunk = valid[gi:gi + per_grid]
-        ims = [(p.name, Image.open(p).convert('RGB')) for p in chunk]
+        ims = []
+        for p in chunk:
+            im = Image.open(p).convert('RGB')
+            if im.width > max_w:
+                ratio = max_w / im.width
+                im = im.resize((max_w, max(1, int(im.height * ratio))), Image.LANCZOS)
+            ims.append((p.name, im))
         w = max(im.width for _, im in ims)
         h = sum(im.height + 28 for _, im in ims)
         canvas = Image.new('RGB', (w, h), (18, 18, 18))
@@ -299,7 +305,7 @@ def stack_flashback_sheets(sheet_paths, out_dir, prefix='flashback', per_grid=4)
             canvas.paste(im, (0, y + 26))
             y += im.height + 28
         dst = out_dir / f'{prefix}_{gi // per_grid + 1:02d}.jpg'
-        canvas.save(dst, quality=88)
+        canvas.save(dst, quality=72, optimize=True)
         written.append(str(dst))
     return written
 
@@ -353,7 +359,7 @@ _KNOWN_SYLLABLES = {
     'resilia': 4, 'nutrisecret': 4, 'garlic': 2, 'aged': 1, 'odorless': 3,
     'ubiquinol': 4, 'allicin': 3, 'allyl': 2, 'cysteine': 3, 'olive': 2,
     'oleuropein': 4, 'thymoquinone': 4, 'vitamin': 3, 'menaquinone': 4,
-    'black': 1, 'seed': 1, 'oil': 1, 'amber': 2, 'four': 1, 'two': 1,
+    'black': 1, 'seed': 1, 'oil': 1, 'amber': 2, 'three': 1, 'four': 1, 'two': 1,
     'pouch': 1, 'pouches': 2, 'water': 2, 'swallow': 2, 'liquid': 2,
     'dropper': 2, 'packet': 2, 'packets': 2, 'capsule': 2, 'capsules': 2,
     'softgel': 2, 'softgels': 2, 'gummy': 2, 'gummies': 2, 'bottle': 2,

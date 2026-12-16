@@ -2373,7 +2373,7 @@ def cmd_captions(a):
     """Pixel-accurate original-style captions on every selected generated segment (grafted from garlic-song-swap).
     Reads each segment's untouched source clip & OCR timeline, pixel-fits the film's exact font, size, outline,
     shadow, highlight pill/color, and locked 1-line/2-line baseline, substitutes rewritten brand/dosage words
-    cleanly (Resilia -> NutriSecret, Two every morning -> Four every morning), and renders crisp new frames.
+    cleanly (Resilia -> NutriSecret, Two every morning -> Three every morning), and renders crisp new frames.
     Never matte-copies raw pixels, never false-skips on pouch text, and never invents captions on uncaptioned shots.
     """
     run, state = load(a.run)

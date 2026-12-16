@@ -19,7 +19,7 @@ Guarantees:
   - NEVER copies raw pixels via LaMa matte subtraction (zero ghost boxes or pouch-print bleed).
   - NEVER invents Whisper captions on shots where the source had none (e.g. sticker-only CTA).
   - Applies exact case- & punctuation-preserving rewrites (`Resilia -> NutriSecret`,
-    `Two every morning -> Four every morning`, `60 softgels -> 240 softgels`, etc.).
+    `Two every morning -> Three every morning`, `60 softgels -> 180 softgels`, etc.).
   - Outputs `RUN/captions/preview_compare.jpg` (`ORIG (L) | NEW (R)`) for visual QA.
 """
 from __future__ import annotations
@@ -112,6 +112,7 @@ COMPOUND_PARTS = {
     'eighteen': ('18',),
     'fourteen': ('14',),
     'two': ('2',),
+    'three': ('3',),
     'four': ('4',),
 }
 
@@ -269,7 +270,7 @@ def _seg_vocab(seg: dict, extra_brands: set[str]) -> list[str]:
     words: list[str] = [
         'NutriSecret', 'Resilia', 'Aged', 'Odorless', 'Garlic', 'CoQ10', 'Ubiquinol',
         'S-allyl', 'cysteine', 'Softgels', 'Minnesota', 'Swede', 'Walt', 'amber',
-        'Eighteen', 'Sixty', 'Four', 'Two', 'Coleman',
+        'Eighteen', 'Sixty', 'Three', 'Four', 'Two', 'Coleman',
     ]
     for sp in seg.get('speech') or []:
         raw = sp.get('text') or ''
@@ -330,11 +331,17 @@ def _seg_mapping(seg: dict, extra_brands: set[str], target_brand: str = 'NutriSe
                     ol = o.lower()
                     if len(ol) >= 3 and ol not in STOP and ol != n.lower():
                         out[ol] = n
-            # Handle dosage digit/word equivalence (e.g. 'Two every morning' -> 'Four every morning' also catches OCR '2')
+            # Handle dosage digit/word equivalence (e.g. 'Two every morning' -> 'Three every morning' also catches OCR '2')
+            if [x.lower() for x in old] == ['two'] and [x.lower() for x in new] == ['three']:
+                out.setdefault('2', '3')
+                out.setdefault('two every', 'Three every')
+                out.setdefault('two every morning', 'Three every morning')
             if [x.lower() for x in old] == ['two'] and [x.lower() for x in new] == ['four']:
                 out.setdefault('2', '4')
                 out.setdefault('two every', 'Four every')
                 out.setdefault('two every morning', 'Four every morning')
+            if [x.lower() for x in old] == ['60'] and [x.lower() for x in new] == ['180']:
+                out.setdefault('sixty', 'one hundred eighty')
             if [x.lower() for x in old] == ['60'] and [x.lower() for x in new] == ['240']:
                 out.setdefault('sixty', 'two hundred forty')
     return out
@@ -362,7 +369,7 @@ def _is_product_print_only(text: str, spoken_set: set[str]) -> bool:
     pouch_phrases = (
         'dietary supplement', 'aged odorless', 'with coq10', 'coq10 ubiquinol',
         'standardized for', 'heart & circ', 'healthy cholesterol', 'easy to swallow',
-        '60 softgels', '240 softgels', '2,150 mg', 'hansen freight', 'freight lines',
+        '60 softgels', '180 softgels', '240 softgels', '2,150 mg', 'hansen freight', 'freight lines',
         'money-back guarantee', 'order now', 'up to 70%',
     )
     if any(p in low for p in pouch_phrases):
@@ -410,15 +417,17 @@ def _looks_like_clean_word(core: str) -> bool:
 
 
 def _split_glued_words(key: str, lower: dict[str, str], depth: int = 0) -> list[str] | None:
-    """Recursively split glued OCR words like 'couldsmellher' -> ['could','smell','her'] or 'twoeverymorning' -> ['two','every','morning']."""
-    if depth > 4 or len(key) < 4:
+    """Recursively split glued OCR words like 'couldsmellher' -> ['could','smell','her'] or 'wayido' -> ['way','i','do']."""
+    if depth > 4 or len(key) < (3 if depth > 0 else 4):
         return None
     if key in lower:
         return [lower[key]]
     # Prefer longest prefix word in spoken vocab (or common short words)
     vocab = set(lower.keys()) | COMMON_SHORT_WORDS
-    for split_i in range(len(key) - 2, 1, -1):
+    for split_i in range(len(key) - 2, 0, -1):
         a_p, b_p = key[:split_i], key[split_i:]
+        if split_i == 1 and a_p not in ('i', 'a'):
+            continue
         if a_p in vocab:
             if b_p in lower:
                 return [lower.get(a_p, a_p), lower[b_p]]
@@ -1595,12 +1604,34 @@ def apply_run(run: Path, state: dict, plan: dict, sel: dict, only_segments: set[
         return {}, {}
 
     # Pass 1: Collect untouched source clips, OCR scans, and initial subtitle-band detections
+    band_cfg = None
+    band_file = run / 'plan' / 'subtitle_band.json'
+    if band_file.is_file():
+        try:
+            b_obj = json.loads(band_file.read_text(encoding='utf-8'))
+            if 'y_min_frac' in b_obj and 'y_max_frac' in b_obj:
+                band_cfg = (float(b_obj['y_min_frac']), float(b_obj['y_max_frac']))
+        except Exception:
+            band_cfg = None
+
     seg_sources = []
     for seg in target_segs:
         clip, scan = _source_clip_and_scan(run, master, seg, fps)
         spoken_set = {_norm(w) for w in _seg_vocab(seg, brands) if _norm(w)}
-        per_init = _filter_caption_detections(scan, spoken_set)
+        if band_cfg is not None:
+            sh = int(scan['height'])
+            b_cy = 0.5 * (band_cfg[0] + band_cfg[1]) * sh
+            b_dy = max(48.0, 0.5 * (band_cfg[1] - band_cfg[0]) * sh)
+            per_init = _filter_caption_detections(scan, spoken_set, film_band_y=b_cy, max_dy=b_dy)
+        else:
+            per_init = _filter_caption_detections(scan, spoken_set)
         seg_sources.append((seg, clip, scan, per_init))
+
+    if band_cfg is not None and not any(per_init for _, _, _, per_init in seg_sources):
+        seg_sources = [
+            (seg, clip, scan, _filter_caption_detections(scan, {_norm(w) for w in _seg_vocab(seg, brands) if _norm(w)}))
+            for seg, clip, scan, _ in seg_sources
+        ]
 
     probe = _probe_film_style(seg_sources)
 

@@ -86,13 +86,13 @@ Return one JSON object."""
 
 # ------------------------------------------------------------------ rule table (decisions; no Flash, no agent judgment)
 CARTON_VIEWS = ['pouch_views', 'pouch_scale']
-RULES = [  # (id, user ruling it comes from) -- NutriSecret Aged Odorless Garlic compact stand-up pouch + 4 ruby-red softgels
+RULES = [  # (id, user ruling it comes from) -- NutriSecret Aged Odorless Garlic compact stand-up pouch + 3 ruby-red softgels
     ('R0-筛查有观察无', '筛查说有竞品、观察没看到：按人手边的小巧自立袋处理，绝不当没有'),
     ('R0c-同物接续', '同物前后一致：同一段里相邻镜头拿着自立袋，反打或前景边角镜头沿用同一袋'),
     ('R7d-同物接续', '同物前后一致：同一段里相邻镜头的自立袋保持同一物理状态与偏小巧尺寸'),
     ('S1-屏幕商品页', '手机或电脑屏幕上显示竞品购物页/落地页，整页换成 NutriSecret 大蒜商品页'),
-    ('R1-掌心4粒软胶囊', '服用量改为 Four every morning：无包装入镜的纯掌心软胶囊镜头统一挂 softgels_handheld 替换为 4 粒半透明宝石红椭圆形软胶囊'),
-    ('R2-倒出4粒软胶囊', '从自立袋开口向掌心倒出 4 粒半透明宝石红椭圆形软胶囊，或掌心托 4 粒软胶囊与袋同框（3图同传）'),
+    ('R1-掌心3粒软胶囊', '服用量改为 Three every morning：无包装入镜的纯掌心软胶囊镜头统一挂 softgels_handheld 替换为 3 粒半透明宝石红椭圆形软胶囊'),
+    ('R2-倒出3粒软胶囊', '从自立袋开口向掌心倒出 3 粒半透明宝石红椭圆形软胶囊，或掌心托 3 粒软胶囊与袋同框（3图同传）'),
     ('R3-取出', '从保温箱、快递箱或包袋取出 1 袋偏小巧的 NutriSecret 红棕米白自立袋'),
     ('R4-快递箱', '快递箱里整齐摆放 NutriSecret 陈年无味大蒜软胶囊自立袋'),
     ('R5-包袋取出', '从保温箱或手提包里掏出 1 袋偏小巧的 NutriSecret 自立袋'),
@@ -145,14 +145,14 @@ def decide(obs, screened_competitor=False):
     removals = [f"{WHERE_ZH.get(it['where'], '')}的{it['count']}个{it['look'] or it['kind']}" for it in items]
     base = {'removals': removals, 'count': 1}
     if kinds == {'capsule_or_pill'}:
-        return {'removals': removals, 'count': 4, 'rule': 'R1-掌心4粒软胶囊', 'form': 'softgels',
+        return {'removals': removals, 'count': 3, 'rule': 'R1-掌心3粒软胶囊', 'form': 'softgels',
                 'placement': 'in_hand' if 'in_hand' in where else 'standing', 'action': 'keep',
                 'redesign': '', 'views': ['softgels_handheld'], 'template': 'softgels'}
     if act in ('pour_or_shake_out',) or ('capsule_or_pill' in kinds and ('pouch_or_sachet' in kinds or 'bottle' in kinds)):
-        return {**base, 'rule': 'R2-倒出4粒软胶囊', 'form': 'pouch+softgels', 'placement': 'in_hand', 'action': 'keep',
+        return {**base, 'rule': 'R2-倒出3粒软胶囊', 'form': 'pouch+softgels', 'placement': 'in_hand', 'action': 'keep',
                 'redesign': '', 'views': CARTON_VIEWS + ['softgels_handheld'], 'template': 'pouch'}
     if act == 'ingest' or 'near_mouth' in where:
-        return {**base, 'rule': 'R2-倒出4粒软胶囊', 'form': 'pouch+softgels', 'placement': 'in_hand', 'action': 'keep',
+        return {**base, 'rule': 'R2-倒出3粒软胶囊', 'form': 'pouch+softgels', 'placement': 'in_hand', 'action': 'keep',
                 'redesign': '', 'views': CARTON_VIEWS + ['softgels_handheld'], 'template': 'pouch'}
     if act == 'take_from_container' or 'inside_open_container' in where:
         return {**base, 'rule': 'R3-取出', 'form': 'pouch', 'placement': 'in_hand', 'action': 'keep',
@@ -374,7 +374,7 @@ def follow_held_object(run, out):
     product = lambda d: bool(d.get('form')) and not str(d.get('rule', '')).startswith('R0')
     text = {'pouch': '人物手里拿着和相邻镜头同一个偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋：手自然托握袋身侧边或下半部，按机位露正面或深红棕色背面；画面只带到这只手的一部分时，自立袋也只露出一部分',
             'carton': '人物手里拿着和相邻镜头同一个偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋：手自然托握袋身侧边或下半部，按机位露正面或深红棕色背面；画面只带到这只手的一部分时，自立袋也只露出一部分',
-            'softgels': '人物摊开的掌心托着4粒半透明宝石红椭圆形光滑软胶囊，颗粒饱满分明'}
+            'softgels': '人物摊开的掌心托着3粒半透明宝石红椭圆形光滑软胶囊，颗粒饱满分明'}
     for seg in segs:
         ids = [sid for sid in (seg.get('shot_ids') or []) if sid in out]
         for i, sid in enumerate(ids):
@@ -464,15 +464,15 @@ def cmd_decide(a):
 
 FORM_ZH = {'pouch': '1袋偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋',
            'carton': '1袋偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋',
-           'pouch+softgels': '1袋偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋和4粒半透明宝石红椭圆形软胶囊',
-           'softgels': '4粒半透明宝石红椭圆形软胶囊',
+           'pouch+softgels': '1袋偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋和3粒半透明宝石红椭圆形软胶囊',
+           'softgels': '3粒半透明宝石红椭圆形软胶囊',
            'phone_page': '手机屏幕上的NutriSecret大蒜商品页',
            'desktop_page': '电脑屏幕上的NutriSecret大蒜商品页'}
-IMG_ROLE = {'pouch_views': '用于单个NutriSecret陈年无味大蒜自立袋的无遮挡正反面外观（左图为正面：深红棕色双侧边与弧形米白中条、NutriSecret®、AGED ODORLESS GARLIC、红棕标+ CoQ10 UBIQUINOL、橄榄绿标OLIVE LEAF与深黑标BLACK SEED OIL、2,150 mg PER SERVING、白蒜红琥珀软胶囊黑种草籽油插图、4枚功效图标与240 SOFTGELS；右图为背面：整体深红棕色底、左侧白色Supplement Facts表、4枚圆形徽章与右侧Why NutriSecret Garlic Complex说明），不采用左右并排双图版式和灰色背景，画面里只有1袋。',
+IMG_ROLE = {'pouch_views': '用于单个NutriSecret陈年无味大蒜自立袋的无遮挡正反面外观（左图为正面：深红棕色双侧边与弧形米白中条、NutriSecret®、AGED ODORLESS GARLIC、红棕标+ CoQ10 UBIQUINOL、橄榄绿标OLIVE LEAF与深黑标BLACK SEED OIL、2,150 mg PER SERVING、白蒜红琥珀软胶囊黑种草籽油插图、4枚功效图标与180 SOFTGELS；右图为背面：整体深红棕色底、左侧白色Supplement Facts表、4枚圆形徽章与右侧Why NutriSecret Garlic Complex说明），不采用左右并排双图版式和灰色背景，画面里只有1袋。',
             'pouch_scale': '仅用于锁定单个偏小巧紧凑型NutriSecret大蒜自立袋相对成年人真手的实际比例大小（整体偏小，高约伸直手掌长、比成年人整张脸略短一截，宽约人脸宽的四分之三至五分之四）、哑光软袋微弧鼓胀质感与自然手指握持接触阴影，不采用左右双图版式、图中的手与灰色背景。',
-            'softgels_handheld': '用于掌心4粒半透明宝石红椭圆形光滑软胶囊的外观颜色、光泽质感、数量（清晰可数的4粒）与相对成年人手掌的实际大小，不采用图中的手与灰色背景。',
+            'softgels_handheld': '用于掌心3粒半透明宝石红椭圆形光滑软胶囊的外观颜色、光泽质感、数量（清晰可数的3粒）与相对成年人手掌的实际大小，不采用图中的手与灰色背景。',
             'phone_page': '用于手机屏幕里显示的NutriSecret Shop大蒜商品页：页面版式、主图里的红棕米白自立袋与大蒜软胶囊摆拍、标题与价格文字，整页替换原片手机屏幕上的竞品页面，不采用图中的状态栏时间。',
-            'supplement_facts': '用于背面白色Supplement Facts成分表文字与版式细节（Serving Size: 4 Softgels, 60 Servings），不采用单独裁切卡片版式。'}
+            'supplement_facts': '用于背面白色Supplement Facts成分表文字与版式细节（Serving Size: 3 Softgels, 60 Servings），不采用单独裁切卡片版式。'}
 
 
 CLOSE_UP_MARK = '# carton-close-up'
@@ -520,7 +520,7 @@ def forms_of(rows):
 def physics_of(views):
     out = ''
     if 'pouch_views' in views: out += '偏小巧的NutriSecret红棕米白自立袋与人物、桌面同一种写实画面质感，哑光软袋微弧饱满稳立、充分融入环境光并带自然手指接触阴影，无贴图感或过度褶皱。'
-    if 'softgels_handheld' in views: out += '4粒半透明宝石红椭圆形光滑软胶囊颗颗饱满透亮、清晰可数，在掌心自然反光。'
+    if 'softgels_handheld' in views: out += '3粒半透明宝石红椭圆形光滑软胶囊颗颗饱满透亮、清晰可数，在掌心自然反光。'
     return out
 
 
@@ -543,9 +543,9 @@ def act_of(r):
     noun = '偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋'
     hold = '单手或双手自然托握偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋侧边或下半部，按机位露正面或深红棕色背面'
     if f == 'softgels':
-        return '人物摊开的掌心中央清晰托着4粒半透明宝石红椭圆形光滑软胶囊，【写：具体手部动作与周围环境】'
+        return '人物摊开的掌心中央清晰托着3粒半透明宝石红椭圆形光滑软胶囊，【写：具体手部动作与周围环境】'
     if f == 'pouch+softgels':
-        return '【写：哪只手】持偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋，配合掌心4粒半透明宝石红椭圆形光滑软胶囊，【写：具体动作】'
+        return '【写：哪只手】持偏小巧的NutriSecret陈年无味大蒜红棕米白自立袋，配合掌心3粒半透明宝石红椭圆形光滑软胶囊，【写：具体动作】'
     return {'in_hand': f'【写：哪只手（按画面左右）】{hold}，【写：动到哪】',
             'standing': f'{noun}底面着地稳立在原物的位置，按机位露正面或深红棕色背面',
             'shipping_box': '快递箱里整齐摆放NutriSecret陈年无味大蒜软胶囊自立袋，【写：手怎么拿出一袋】'}.get(r['placement'], '【写】')
@@ -669,7 +669,7 @@ def check_against_design(raw, design_rows):
     if any(f in ('pouch', 'carton', 'pouch+softgels') for f in forms) and not any(w in body for w in ('自立袋', '包装袋')):
         errors.append('设计是自立袋，提示词里没有自立袋/包装袋')
     if any(f in ('softgels', 'pouch+softgels') for f in forms) and '软胶囊' not in body:
-        errors.append('设计含4粒软胶囊，提示词里没有写“软胶囊”')
+        errors.append('设计含3粒软胶囊，提示词里没有写“软胶囊”')
     if any(r.get('count') == 1 and r.get('form') in ('pouch', 'carton', 'pouch+softgels') for r in rows) and not ('仅1' in body or '只有1' in body or '全程仅' in body):
         errors.append('数量：写“全程仅1袋”')
     errors += [f'旧写法：“{w}”' for w in OLD_PHRASES if w in body]

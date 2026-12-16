@@ -90,16 +90,27 @@ def locate(dp, tp, d0, d1, anchors=5, top=40):
         for j in np.argsort(dist)[:top]:
             if dist[j] < ANCHOR * TOLERANCE: votes.setdefault(int(j) - i, []).append(float(dist[j]))
     cands = [o for o, v in votes.items() if len(v) >= 2] or [o for o, v in votes.items() if len(v) == 1 and anchors == 1]
+    def _boundary_err(off):
+        errs = []
+        if d0 > 0 and 0 <= d0 + off - 1 < len(tp):
+            errs.append(float(_dist(dp[d0 - 1:d0], tp[d0 + off - 1:d0 + off])[0]))
+        if d1 < len(dp) and 0 <= d1 + off < len(tp):
+            errs.append(float(_dist(dp[d1:d1 + 1], tp[d1 + off:d1 + off + 1])[0]))
+        return sum(errs) / len(errs) if errs else 0.0
+
     best = None
     for off in cands:
         d = range_distance(dp, tp, d0, d1, off)
         if d is None: continue
-        if best is None or d.mean() < best[1].mean(): best = (off, d)
+        m = float(d.mean())
+        if best is None or m < best[1].mean() - 0.1 or (abs(m - best[1].mean()) <= 0.1 and _boundary_err(off) < _boundary_err(best[0]) - 0.5):
+            best = (off, d)
     if best is None: return None
     off, d = best
     for delta in (-2, -1, 1, 2):            # a still shot lets several offsets pass the anchors; take the tightest
         e = range_distance(dp, tp, d0, d1, off + delta)
-        if e is not None and e.mean() < d.mean() - 0.05: off, d = off + delta, e
+        if e is not None and (e.mean() < d.mean() - 0.05 or (abs(e.mean() - d.mean()) <= 0.1 and _boundary_err(off + delta) < _boundary_err(off) - 0.5)):
+            off, d = off + delta, e
     return {'offset': off, **judge(d)}
 
 

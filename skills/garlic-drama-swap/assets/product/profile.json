@@ -2,9 +2,9 @@
   "name": "NutriSecret Aged Odorless Garlic",
   "product_id": "nutrisecret-aged-odorless-garlic",
   "default_language": "match original spoken language",
-  "packaging": "Compact stand-up resealable pouch with deep reddish-brown / burnt-terracotta curved side panels and an off-white center front panel (solid deep reddish-brown back with white Supplement Facts panel), containing 240 translucent ruby-red / deep red-amber oval softgels (60-day supply, 4 softgels daily).",
-  "use": "Pouch shown sealed or unzipped at the top, held in hand, pulled from a cooler or shipping box, standing on a diner counter or kitchen counter beside prescription bottles and a blood pressure cuff, or tilted to pour 4 translucent ruby-red oval softgels into the palm. Daily serving is 4 softgels ('Four every morning'); all palm-held softgel close-ups and pouring shots show 4 translucent ruby-red oval softgels.",
-  "ingredients": "See facts.ingredients_printed_front and facts.ingredients_all_legal. Four-ingredient active complex (2,150 mg per 4-softgel serving) plus Vitamin K2: Garlic (Allium sativum) Bulb Extract 1,200 mg (standardized to 10,000 ppm Allicin Potential, providing 12 mg allicin potential), Olive (Olea europaea) Leaf Extract 500 mg (min 20% Oleuropein), Black Seed (Nigella sativa) Seed Oil 250 mg (min 2% Thymoquinone), Coenzyme Q10 (as Ubiquinol) 200 mg, plus Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV). Per user ruling, 'S-allyl cysteine' and 'dark amber' spoken copy are preserved as-is.",
+  "packaging": "Compact stand-up resealable pouch with deep reddish-brown / burnt-terracotta curved side panels and an off-white center front panel (solid deep reddish-brown back with white Supplement Facts panel), containing 180 translucent ruby-red / deep red-amber oval softgels (60-day supply, 3 softgels daily).",
+  "use": "Pouch shown sealed or unzipped at the top, held in hand, pulled from a cooler or shipping box, standing on a diner counter or kitchen counter beside prescription bottles and a blood pressure cuff, or tilted to pour 3 translucent ruby-red oval softgels into the palm. Daily serving is 3 softgels ('Three every morning'); all palm-held softgel close-ups and pouring shots show 3 translucent ruby-red oval softgels.",
+  "ingredients": "See facts.ingredients_printed_front and facts.ingredients_all_legal. Four-ingredient active complex (2,150 mg per 3-softgel serving) plus Vitamin K2: Garlic (Allium sativum) Bulb Extract 1,200 mg (standardized to 10,000 ppm Allicin Potential, providing 12 mg allicin potential), Olive (Olea europaea) Leaf Extract 500 mg (min 20% Oleuropein), Black Seed (Nigella sativa) Seed Oil 250 mg (min 2% Thymoquinone), Coenzyme Q10 (as Ubiquinol) 200 mg, plus Vitamin K (as Menaquinone-7 [MK-7]) 180 mcg (150% DV). Per user ruling, 'S-allyl cysteine' and 'dark amber' spoken copy are preserved as-is.",
   "marketing_anchors": "Preserve original storytelling, artery wall / cholesterol / circulation explanations, 'S-allyl cysteine', 'aged eighteen months in the dark', 'dark amber', 'Sixty days', prescription-med companion framing ('Next to the pills, not instead of them'), discounts ('up to 70% off'), money-back guarantee ('30-day money-back guarantee'), and CTA stickers ('ORDER NOW.', 'Link below.') during minimal conflict rewriting.",
   "dimensions_for_internal_reasoning_only_cm": {
     "pouch": [
@@ -60,7 +60,7 @@
         1672
       ],
       "approval_status": "fixed_by_user",
-      "source_note": "Four glossy translucent ruby-red oval softgels resting in a real adult palm on grey background (掌心四颗红色软胶囊.png). Mandatory reference for all 4-softgel palm and pouring shots."
+      "source_note": "Glossy translucent ruby-red oval softgels resting in a real adult palm on grey background (color, gloss, and capsule-size reference; generate exactly 3 softgels per serving for all palm and pouring shots)."
     },
     {
       "file": "assets/product/landing-page-phone.jpg",
@@ -102,7 +102,7 @@
     "target_product_references_require_true_transparency": false,
     "allowed_files_only": true,
     "archival_files_allowed_as_model_input": false,
-    "additional_product_view_policy": "Use only registered references (pouch_views, pouch_scale, softgels_handheld, phone_page, supplement_facts). Never upload the horizontally mirrored selfie photo to generation models; its face-to-pouch scale measurements are encoded in prompt rules. Any pouch shot sends pouch_views + pouch_scale together; pouch + pouring/palm 4-softgel shots send pouch_views + pouch_scale + softgels_handheld; pure palm softgel close-ups without pouch send softgels_handheld to replace 2 competitor softgels with 4 translucent ruby-red softgels.",
+    "additional_product_view_policy": "Use only registered references (pouch_views, pouch_scale, softgels_handheld, phone_page, supplement_facts). Never upload the horizontally mirrored selfie photo to generation models; its face-to-pouch scale measurements are encoded in prompt rules. Any pouch shot sends pouch_views + pouch_scale together; pouch + pouring/palm 3-softgel shots send pouch_views + pouch_scale + softgels_handheld; pure palm softgel close-ups without pouch send softgels_handheld to replace 2 competitor softgels with 3 translucent ruby-red softgels.",
     "source_video_edit_allows_original_competitor": true
   },
   "reference_views": {
@@ -117,7 +117,7 @@
     "pouch_scale"
   ],
   "reference_selection_policy": {
-    "policy": "Stand-up pouch -> pouch_views + pouch_scale; pouring/holding 4 ruby-red softgels with pouch -> pouch_views + pouch_scale + softgels_handheld; pure palm softgel shots without pouch -> softgels_handheld (replace 2 softgels with 4 ruby-red softgels); phone shopping page -> phone_page.",
+    "policy": "Stand-up pouch -> pouch_views + pouch_scale; pouring/holding 3 ruby-red softgels with pouch -> pouch_views + pouch_scale + softgels_handheld; pure palm softgel shots without pouch -> softgels_handheld (replace 2 softgels with 3 ruby-red softgels); phone shopping page -> phone_page.",
     "analysis": [
       "pouch_views",
       "pouch_scale"
@@ -129,10 +129,10 @@
   },
   "facts": {
     "flavor": "Odorless Softgels",
-    "units_per_box": 240,
+    "units_per_box": 180,
     "servings_per_container": 60,
-    "serving_size": "4 Softgels",
-    "serving_claim_printed": "AGED ODORLESS GARLIC; + CoQ10 UBIQUINOL; OLIVE LEAF; BLACK SEED OIL; GARLIC, BOTANICAL & NUTRIENT FORMULA; 2,150 mg PER SERVING; 240 SOFTGELS; 60-DAY SUPPLY; DIETARY SUPPLEMENT; HEART HEALTH*; CIRCULATORY SUPPORT*; ANTIOXIDANT SUPPORT*; IMMUNE SUPPORT*; NON-GMO INGREDIENTS; GLUTEN FREE; THIRD-PARTY TESTED; GMP CERTIFIED FACILITY",
+    "serving_size": "3 Softgels",
+    "serving_claim_printed": "AGED ODORLESS GARLIC; + CoQ10 UBIQUINOL; OLIVE LEAF; BLACK SEED OIL; GARLIC, BOTANICAL & NUTRIENT FORMULA; 2,150 mg PER SERVING; 180 SOFTGELS; 60-DAY SUPPLY; DIETARY SUPPLEMENT; HEART HEALTH*; CIRCULATORY SUPPORT*; ANTIOXIDANT SUPPORT*; IMMUNE SUPPORT*; NON-GMO INGREDIENTS; GLUTEN FREE; THIRD-PARTY TESTED; GMP CERTIFIED FACILITY",
     "ingredients_printed_front": [
       "Aged Odorless Garlic",
       "Garlic",
@@ -164,7 +164,7 @@
       "Silicon Dioxide",
       "Mixed Tocopherols"
     ],
-    "dosage": "Adults take four (4) softgels daily, preferably with a meal.",
+    "dosage": "Adults take three (3) softgels daily, preferably with a meal.",
     "promo_preserved": [
       "Limited sale: up to 70% off.",
       "30-day money-back guarantee.",
@@ -181,8 +181,8 @@
         "hard_cases": [
           "white back panel of Resilia pouch peeking blurred in foreground of over-the-shoulder reverse shots (must become NutriSecret solid reddish-brown back)",
           "pouch corner/edge peeking into bottom-left or bottom-right of talking-head outro shots",
-          "pouring 2 dark amber softgels from open pouch into palm (must become 4 glossy ruby-red softgels)",
-          "pure palm close-ups showing 2 competitor dark amber softgels without pouch (must also be replaced with 4 glossy ruby-red softgels using softgels_handheld)",
+          "pouring 2 dark amber softgels from open pouch into palm (must become 3 glossy ruby-red softgels)",
+          "pure palm close-ups showing 2 competitor dark amber softgels without pouch (must also be replaced with 3 glossy ruby-red softgels using softgels_handheld)",
           "phone shopping screen displaying orange RESILIA product page (use S1 phone_page)",
           "promo/CTA stickers (Limited sale: up to 70% off., 30-day money-back guarantee., ORDER NOW., Link below.) overlaid on outro product hero shot",
           "prescription blood pressure pill bottles and dad's nitroglycerin amber bottle ('Next to the pills, not instead of them') — story props, NEVER replace!"

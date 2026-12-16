@@ -27,6 +27,7 @@ if str(HERE) not in sys.path:
 MODEL = '100x-seedance-2.0'      # unified 100x model (user 2026-12-03: standard / 720P / 9:16, no minimax-h3)
 SETTINGS = {
     '100x-seedance-2.0': {'resolution': '720P', 'aspect_ratio': '9:16'},
+    '100x-minimax-h3': {'resolution': '768P', 'aspect_ratio': '9:16'},
 }   # every setting is a request parameter
 GEN_DIR = 'generation'
 CLIENT_DIRS = [Path(os.environ['X100_CLIENT_DIR'])] if os.environ.get('X100_CLIENT_DIR') else []

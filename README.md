@@ -1,6 +1,6 @@
 # 电视剧-resilia大蒜换NutriSecret大蒜（Antigravity 插件）
 
-将竞品陈年无味大蒜软胶囊竖屏戏剧短视频广告（如 Resilia Aged Odorless Garlic）替换为 **NutriSecret® Aged Odorless Garlic（240 Softgels，60-Day Supply，每份 4 粒含 2,150 mg 四合一活性复合物 + 180 mcg 维生素 K2 MK-7）** 成片。看片、听音、时间轴识别与审片均由 Antigravity Agent 原生执行（零外部 Gemini 调用），视频生成统一走 100x `100x-seedance-2.0`（`standard` / `720P` / `9:16`）原视频参考生（`--mode reference`）。
+将竞品陈年无味大蒜软胶囊竖屏戏剧短视频广告（如 Resilia Aged Odorless Garlic）替换为 **NutriSecret® Aged Odorless Garlic（180 Softgels，60-Day Supply，每份 3 粒含 2,150 mg 四合一活性复合物 + 180 mcg 维生素 K2 MK-7）** 成片。看片、听音、时间轴识别与审片均由 Antigravity Agent 原生执行（零外部 Gemini 调用），视频生成统一走 100x `100x-seedance-2.0`（`standard` / `720P` / `9:16`）原视频参考生（`--mode reference`）。
 
 完整流程见 [SKILL.md](skills/garlic-drama-swap/SKILL.md)。
 
@@ -42,7 +42,7 @@ Windows 上把路径换成 `"$env:USERPROFILE\.gemini\config\plugins\garlic-dram
 |---|---|
 | `assets/product/pouch-views.jpg` | `@图片1` `pouch_views`：无手正面 + 背面拼接图（锁定深红棕+米白自立袋完整印刷与营养表） |
 | `assets/product/pouch-scale.jpg` | `@图片2` `pouch_scale`：纯浅灰底实拍真手持袋比例图（锁定紧凑袋身与成人手掌比例） |
-| `assets/product/softgels-handheld.jpg` | `softgels_handheld`：掌心 4 粒半透明宝石红软胶囊实拍参考图 |
+| `assets/product/softgels-handheld.jpg` | `softgels_handheld`：掌心半透明宝石红软胶囊外观与大小参考图（目标粒数按每份 3 粒生成） |
 | `assets/product/landing-page-phone.jpg` | `phone_page`：NutriSecret Shop 手机下单详情页参考图 |
 | `assets/product/supplement-facts.jpg` | `supplement_facts`：高清成分表特写参考图 |
 | `assets/product/profile.json` | 产品参数、SHA256 校验、参考图路由与竞品特征规则 |
